@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Металлы I и II групп • 9.2.1.3 • 9 класс РК</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: #0ea5e9;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .title-font {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .metal-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .metal-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .group-1 {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-color: #f59e0b;
+        }
+        
+        .group-2 {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-color: #3b82f6;
+        }
+
+        .nav-tab {
+            transition: all 0.2s ease;
+        }
+        
+        .nav-tab.active {
+            background-color: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            color: #0f172a;
+        }
+
+        .reaction-area {
+            min-height: 220px;
+            background: linear-gradient(to bottom, #f8fafc, #e0f2fe);
+            border: 2px dashed #64748b;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            background: #bae6fd;
+            border-radius: 50%;
+            animation: rise 1.2s ease-in forwards;
+            box-shadow: 0 0 6px #7dd3fc;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scale(0.6);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-220px) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        .equation-box {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            background: #0f172a;
+            color: #e0f2fe;
+        }
+
+        .property-row:hover {
+            background-color: #f1e7ff;
+        }
+
+        .section-header {
+            background: linear-gradient(to right, #0ea5e9, #0284c8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .metal-btn {
+            transition: all 0.2s ease;
+        }
+        
+        .metal-btn.active {
+            transform: scale(1.05);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.3);
+        }
+
+        .fact-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .fact-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- Header -->
+    <div class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-x-4">
+                    <div class="w-11 h-11 bg-sky-600 rounded-2xl flex items-center justify-center shadow-inner">
+                        <i class="fa-solid fa-flask text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="title-font text-3xl font-semibold tracking-tighter">Металлы I и II групп</h1>
+                        <p class="text-sm text-slate-500 -mt-1">9.2.1.3 • 9 класс • Республика Казахстан</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-x-2 text-sm">
+                    <div class="px-3 py-1.5 bg-emerald-100 text-emerald-700 rounded-3xl flex items-center gap-x-1.5 text-xs font-medium">
+                        <i class="fa-solid fa-check-double"></i>
+                        <span>Готово к уроку</span>
+                    </div>
+                    <button onclick="resetAll()" 
+                            class="px-4 py-2 text-sm font-medium flex items-center gap-x-2 hover:bg-slate-100 rounded-3xl transition-colors">
+                        <i class="fa-solid fa-undo text-slate-500"></i>
+                        <span class="hidden sm:inline">Сбросить</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 pt-8 pb-16">
+        
+        <!-- Цель урока -->
+        <div class="mb-8 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-4">
+                <div class="w-9 h-9 bg-sky-100 text-sky-600 rounded-2xl flex-shrink-0 flex items-center justify-center mt-0.5">
+                    <i class="fa-solid fa-bullseye text-xl"></i>
+                </div>
+                <div class="flex-1">
+                    <h2 class="font-semibold text-xl tracking-tight">Цель темы 9.2.1.3</h2>
+                    <p class="mt-1.5 text-slate-600 leading-relaxed">
+                        Сравнивать общие свойства металлов <span class="font-semibold text-amber-600">I группы (щелочные)</span> 
+                        и <span class="font-semibold text-blue-600">II группы (щелочноземельные)</span> на основе строения атомов 
+                        и составлять уравнения характерных химических реакций.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-3">
+                        <div class="text-xs px-3 py-1 bg-amber-100 text-amber-700 rounded-2xl flex items-center gap-1">
+                            <i class="fa-solid fa-atom"></i> <span>Электронное строение</span>
+                        </div>
+                        <div class="text-xs px-3 py-1 bg-blue-100 text-blue-700 rounded-2xl flex items-center gap-1">
+                            <i class="fa-solid fa-flask"></i> <span>Уравнения реакций</span>
+                        </div>
+                        <div class="text-xs px-3 py-1 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center gap-1">
+                            <i class="fa-solid fa-globe"></i> <span>Примеры из жизни РК</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Навигация по вкладкам -->
+        <div class="flex flex-wrap gap-1 mb-6 bg-slate-100 p-1.5 rounded-3xl w-fit mx-auto shadow-inner">
+            <button onclick="switchTab(0)" id="tab-0"
+                    class="nav-tab active px-6 py-2.5 text-sm font-semibold rounded-3xl flex items-center gap-x-2 bg-white shadow-sm">
+                <i class="fa-solid fa-table"></i>
+                <span>Сравнение свойств</span>
+            </button>
+            <button onclick="switchTab(1)" id="tab-1"
+                    class="nav-tab px-6 py-2.5 text-sm font-semibold rounded-3xl flex items-center gap-x-2 hover:bg-white/70">
+                <i class="fa-solid fa-vial"></i>
+                <span>Реакции с водой (симулятор)</span>
+            </button>
+            <button onclick="switchTab(2)" id="tab-2"
+                    class="nav-tab px-6 py-2.5 text-sm font-semibold rounded-3xl flex items-center gap-x-2 hover:bg-white/70">
+                <i class="fa-solid fa-edit"></i>
+                <span>Составь уравнение</span>
+            </button>
+            <button onclick="switchTab(3)" id="tab-3"
+                    class="nav-tab px-6 py-2.5 text-sm font-semibold rounded-3xl flex items-center gap-x-2 hover:bg-white/70">
+                <i class="fa-solid fa-globe-asia-australia"></i>
+                <span>Металлы в жизни Казахстана</span>
+            </button>
+        </div>
+
+        <!-- ==================== ВКЛАДКА 1: СРАВНЕНИЕ СВОЙСТВ ==================== -->
+        <div id="content-0" class="tab-content">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-6 pt-6 pb-4 border-b flex items-center justify-between">
+                    <div>
+                        <h3 class="font-semibold text-xl">Сравнительная таблица</h3>
+                        <p class="text-sm text-slate-500">Нажми на строку — увидишь объяснение</p>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs">
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-3 h-3 rounded bg-amber-400"></div>
+                            <span class="font-medium text-amber-700">I группа</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-3 h-3 rounded bg-blue-500"></div>
+                            <span class="font-medium text-blue-700">II группа</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-slate-50 text-left text-sm font-semibold text-slate-600">
+                            <th class="px-6 py-4 w-1/3">Свойство</th>
+                            <th class="px-6 py-4 text-center">I группа<br><span class="font-normal text-xs">(щелочные)</span></th>
+                            <th class="px-6 py-4 text-center">II группа<br><span class="font-normal text-xs">(щелочноземельные)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm divide-y">
+                        <tr onclick="showPropertyModal(0)" class="property-row cursor-pointer">
+                            <td class="px-6 py-4 font-medium">Валентные электроны</td>
+                            <td class="px-6 py-4 text-center"><span class="inline-block px-4 py-1 bg-amber-100 text-amber-700 rounded-2xl font-mono text-xs font-bold">ns¹ (1 e⁻)</span></td>
+                            <td class="px-6 py-4 text-center"><span class="inline-block px-4 py-1 bg-blue-100 text-blue-700 rounded-2xl font-mono text-xs font-bold">ns² (2 e⁻)</span></td>
+                        </tr>
+                        <tr onclick="showPropertyModal(1)" class="property-row cursor-pointer">
+                            <td class="px-6 py-4 font-medium">Заряд иона</td>
+                            <td class="px-6 py-4 text-center font-semibold text-amber-600">+1</td>
+                            <td class="px-6 py-4 text-center font-semibold text-blue-600">+2</td>
+                        </tr>
+                        <tr onclick="showPropertyModal(2)" class="property-row cursor-pointer">
+                            <td class="px-6 py-4 font-medium">Реактивность</td>
+                            <td class="px-6 py-4 text-center"><span class="font-semibold text-amber-600">Очень высокая</span><br><span class="text-xs text-slate-500">(увеличивается вниз)</span></td>
+                            <td class="px-6 py-4 text-center"><span class="font-semibold text-blue-600">Высокая, но ниже</span><br><span class="text-xs text-slate-500">(чем в I группе)</span></td>
+                        </tr>
+                        <tr onclick="showPropertyModal(3)" class="property-row cursor-pointer">
+                            <td class="px-6 py-4 font-medium">Реакция с водой</td>
+                            <td class="px-6 py-4 text-center text-amber-700">Бурная (даже при 20°C)<br><span class="text-xs">2Na + 2H₂O → 2NaOH + H₂↑</span></td>
+                            <td class="px-6 py-4 text-center text-blue-700">Спокойная или при нагревании<br><span class="text-xs">Ca + 2H₂O → Ca(OH)₂ + H₂↑</span></td>
+                        </tr>
+                        <tr onclick="showPropertyModal(4)" class="property-row cursor-pointer">
+                            <td class="px-6 py-4 font-medium">Гидроксиды</td>
+                            <td class="px-6 py-4 text-center">Сильные основания<br><span class="text-xs">(щелочи)</span></td>
+                            <td class="px-6 py-4 text-center">Основания средней силы</td>
+                        </tr>
+                        <tr onclick="showPropertyModal(5)" class="property-row cursor-pointer">
+                            <td class="px-6 py-4 font-medium">Физические свойства</td>
+                            <td class="px-6 py-4 text-center">Мягкие, лёгкие<br><span class="text-xs">(Li, Na, K плавают в воде)</span></td>
+                            <td class="px-6 py-4 text-center">Твёрже и плотнее</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="px-6 py-4 bg-slate-50 text-xs text-slate-500 flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                    <span>Вывод: Металлы I группы активнее, потому что легче отдают 1 электрон, чем 2 электрона у металлов II группы.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== ВКЛАДКА 2: СИМУЛЯТОР РЕАКЦИЙ С ВОДОЙ ==================== -->
+        <div id="content-1" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Выбор металла -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200">
+                    <h4 class="font-semibold mb-4 flex items-center gap-x-2">
+                        <i class="fa-solid fa-atom text-sky-500"></i> 
+                        <span>Выбери металл</span>
+                    </h4>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <!-- I группа -->
+                        <div onclick="selectMetal('na')" class="metal-card group-1 border-2 border-amber-300 rounded-2xl p-4 cursor-pointer metal-btn" id="metal-na">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="font-bold text-xl">Na</div>
+                                    <div class="text-xs text-amber-700">Натрий • I группа</div>
+                                </div>
+                                <i class="fa-solid fa-fire text-amber-500 text-xl mt-1"></i>
+                            </div>
+                            <div class="mt-3 text-xs">Очень бурная реакция</div>
+                        </div>
+                        
+                        <div onclick="selectMetal('k')" class="metal-card group-1 border-2 border-amber-300 rounded-2xl p-4 cursor-pointer metal-btn" id="metal-k">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="font-bold text-xl">K</div>
+                                    <div class="text-xs text-amber-700">Калий • I группа</div>
+                                </div>
+                                <i class="fa-solid fa-fire-flame-curved text-amber-600 text-xl mt-1"></i>
+                            </div>
+                            <div class="mt-3 text-xs">Ещё более бурная</div>
+                        </div>
+                        
+                        <!-- II группа -->
+                        <div onclick="selectMetal('ca')" class="metal-card group-2 border-2 border-blue-300 rounded-2xl p-4 cursor-pointer metal-btn" id="metal-ca">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="font-bold text-xl">Ca</div>
+                                    <div class="text-xs text-blue-700">Кальций • II группа</div>
+                                </div>
+                                <i class="fa-solid fa-tint text-blue-500 text-xl mt-1"></i>
+                            </div>
+                            <div class="mt-3 text-xs">Умеренная реакция</div>
+                        </div>
+                        
+                        <div onclick="selectMetal('mg')" class="metal-card group-2 border-2 border-blue-300 rounded-2xl p-4 cursor-pointer metal-btn" id="metal-mg">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="font-bold text-xl">Mg</div>
+                                    <div class="text-xs text-blue-700">Магний • II группа</div>
+                                </div>
+                                <i class="fa-solid fa-temperature-high text-blue-400 text-xl mt-1"></i>
+                            </div>
+                            <div class="mt-3 text-xs">Очень медленно (нужен нагрев)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Область реакции -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="px-6 py-4 border-b flex items-center justify-between bg-slate-50">
+                        <div class="font-semibold flex items-center gap-x-2">
+                            <i class="fa-solid fa-vial text-sky-600"></i>
+                            <span>Реакция с водой</span>
+                        </div>
+                        <button onclick="runReaction()" 
+                                class="px-5 py-2 bg-sky-600 hover:bg-sky-700 active:bg-sky-800 transition text-white text-sm font-semibold rounded-2xl flex items-center gap-x-2 shadow-sm">
+                            <i class="fa-solid fa-play mr-1"></i>
+                            <span>Добавить воду</span>
+                        </button>
+                    </div>
+                    
+                    <div id="reaction-area" class="reaction-area flex-1 flex items-center justify-center p-6 relative">
+                        <div id="reaction-placeholder" class="text-center text-slate-400">
+                            <i class="fa-solid fa-flask text-6xl mb-3 opacity-40"></i>
+                            <p class="text-sm">Выбери металл слева и нажми «Добавить воду»</p>
+                        </div>
+                        
+                        <div id="reaction-result" class="hidden w-full max-w-md">
+                            <div class="flex items-center justify-between mb-3">
+                                <div id="metal-name" class="font-bold text-2xl"></div>
+                                <div id="group-badge" class="text-xs px-3 py-1 rounded-2xl font-medium"></div>
+                            </div>
+                            
+                            <div class="equation-box rounded-2xl p-4 text-sm font-mono mb-4">
+                                <div id="equation-text"></div>
+                            </div>
+                            
+                            <div id="reaction-desc" class="text-sm leading-snug text-slate-700"></div>
+                            
+                            <div class="mt-4 flex items-center gap-2 text-xs">
+                                <div id="intensity-bar" class="h-2 flex-1 bg-slate-200 rounded-full overflow-hidden">
+                                    <div id="intensity-fill" class="h-2 transition-all duration-700 rounded-full"></div>
+                                </div>
+                                <span id="intensity-text" class="font-medium w-20 text-right"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4 text-xs text-center text-slate-500">
+                <i class="fa-solid fa-info-circle mr-1"></i> 
+                Симуляция показывает разницу в реакционной способности. В реальной лаборатории натрий и калий хранят под керосином и используют только в малых количествах!
+            </div>
+        </div>
+
+        <!-- ==================== ВКЛАДКА 3: СОСТАВЬ УРАВНЕНИЕ ==================== -->
+        <div id="content-2" class="tab-content hidden">
+            <div class="bg-white rounded-3xl p-8 border border-slate-200">
+                <h3 class="font-semibold text-xl mb-1">Потренируйся составлять уравнения</h3>
+                <p class="text-sm text-slate-600 mb-6">Выбери металл и реагент — увидишь правильное уравнение и объяснение</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Выбор металла -->
+                    <div>
+                        <label class="block text-xs font-semibold tracking-wider text-slate-500 mb-2">МЕТАЛЛ</label>
+                        <select id="eq-metal" class="w-full border border-slate-300 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-sky-400">
+                            <option value="na">Na (натрий) — I группа</option>
+                            <option value="k">K (калий) — I группа</option>
+                            <option value="ca">Ca (кальций) — II группа</option>
+                            <option value="mg">Mg (магний) — II группа</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-semibold tracking-wider text-slate-500 mb-2">РЕАГЕНТ</label>
+                        <select id="eq-reagent" class="w-full border border-slate-300 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-sky-400">
+                            <option value="water">Вода (H₂O)</option>
+                            <option value="oxygen">Кислород (O₂)</option>
+                            <option value="hcl">Соляная кислота (HCl)</option>
+                            <option value="cl2">Хлор (Cl₂)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button onclick="generateEquation()" 
+                        class="mt-6 w-full py-3.5 bg-gradient-to-r from-sky-600 to-blue-600 text-white font-semibold rounded-2xl flex items-center justify-center gap-x-2 active:scale-[0.985] transition">
+                    <i class="fa-solid fa-magic"></i>
+                    <span>Показать уравнение и объяснение</span>
+                </button>
+                
+                <div id="equation-result" class="hidden mt-6 border border-slate-200 rounded-3xl p-6 bg-slate-50">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="font-semibold">Результат реакции:</div>
+                        <div id="eq-group" class="text-xs px-3 py-1 rounded-2xl font-medium"></div>
+                    </div>
+                    
+                    <div class="equation-box rounded-2xl p-5 text-base font-mono mb-4" id="eq-full"></div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <div class="text-xs text-slate-500 mb-1">Тип реакции</div>
+                            <div id="eq-type" class="font-medium"></div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-500 mb-1">Что происходит</div>
+                            <div id="eq-explain" class="leading-snug"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== ВКЛАДКА 4: МЕТАЛЛЫ В ЖИЗНИ КАЗАХСТАНА ==================== -->
+        <div id="content-3" class="tab-content hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                
+                <!-- Карточка 1: Соль -->
+                <div class="fact-card bg-white border border-slate-200 rounded-3xl p-5 cursor-pointer" onclick="showFactModal(0)">
+                    <div class="flex items-center gap-x-3 mb-3">
+                        <div class="w-9 h-9 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-mortar-pestle"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Поваренная соль NaCl</div>
+                            <div class="text-xs text-amber-600">I группа</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600 line-clamp-3">Используется в каждом доме. Зимой посыпают дороги в Петропавловске и сёлах. Важна для консервации продуктов.</p>
+                    <div class="mt-3 text-xs text-amber-600 flex items-center gap-1">
+                        <span>Уравнение:</span> <span class="font-mono">2Na + Cl₂ → 2NaCl</span>
+                    </div>
+                </div>
+                
+                <!-- Карточка 2: Калийные удобрения -->
+                <div class="fact-card bg-white border border-slate-200 rounded-3xl p-5 cursor-pointer" onclick="showFactModal(1)">
+                    <div class="flex items-center gap-x-3 mb-3">
+                        <div class="w-9 h-9 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Калийные удобрения</div>
+                            <div class="text-xs text-emerald-600">I группа • СКО</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600 line-clamp-3">KCl и K₂SO₄ повышают урожай пшеницы в Северном Казахстане. Регулируют водный баланс растений.</p>
+                    <div class="mt-3 text-xs text-emerald-600">Актуально для зерновых регионов РК</div>
+                </div>
+                
+                <!-- Карточка 3: Известь и цемент -->
+                <div class="fact-card bg-white border border-slate-200 rounded-3xl p-5 cursor-pointer" onclick="showFactModal(2)">
+                    <div class="flex items-center gap-x-3 mb-3">
+                        <div class="w-9 h-9 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-hard-hat"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Известь и цемент (Ca)</div>
+                            <div class="text-xs text-blue-600">II группа</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600 line-clamp-3">Известняк CaCO₃ → CaO (негашёная известь) используют для побелки, штукатурки и производства цемента по всему Казахстану.</p>
+                    <div class="mt-3 text-xs text-blue-600 flex items-center gap-1">
+                        <span>CaCO₃ → CaO + CO₂</span>
+                    </div>
+                </div>
+                
+                <!-- Карточка 4: В организме -->
+                <div class="fact-card bg-white border border-slate-200 rounded-3xl p-5 cursor-pointer" onclick="showFactModal(3)">
+                    <div class="flex items-center gap-x-3 mb-3">
+                        <div class="w-9 h-9 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Ca, Mg, Na, K в организме</div>
+                            <div class="text-xs text-rose-600">Связь с биологией</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600 line-clamp-3">Кальций — кости и зубы. Магний — в хлорофилле и ферментах. Na и K — нервные импульсы. Пей молоко и ешь орехи!</p>
+                </div>
+                
+                <!-- Карточка 5: Литий в технике -->
+                <div class="fact-card bg-white border border-slate-200 rounded-3xl p-5 cursor-pointer" onclick="showFactModal(4)">
+                    <div class="flex items-center gap-x-3 mb-3">
+                        <div class="w-9 h-9 bg-violet-100 text-violet-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-mobile-alt"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Литий в аккумуляторах</div>
+                            <div class="text-xs text-violet-600">I группа • Современность</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600 line-clamp-3">Li в батареях смартфонов, ноутбуков и электросамокатов. Почему старые гаджеты нельзя выбрасывать в обычный мусор?</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="property-modal" onclick="if (event.target.id === 'property-modal') hidePropertyModal()" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-[100]">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white w-full max-w-lg mx-4 rounded-3xl overflow-hidden">
+            <div class="px-6 py-5 border-b flex justify-between items-center">
+                <div id="modal-property-title" class="font-semibold text-lg"></div>
+                <button onclick="hidePropertyModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-times text-xl"></i></button>
+            </div>
+            <div class="p-6">
+                <div id="modal-property-content" class="text-sm leading-relaxed text-slate-700"></div>
+            </div>
+            <div class="px-6 py-4 bg-slate-50 flex justify-end">
+                <button onclick="hidePropertyModal()" class="px-5 py-2 text-sm font-medium text-slate-600 hover:text-slate-800">Понятно</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="fact-modal" onclick="if (event.target.id === 'fact-modal') hideFactModal()" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-[100]">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white w-full max-w-md mx-4 rounded-3xl overflow-hidden">
+            <div class="px-6 py-5 border-b flex justify-between items-center">
+                <div id="fact-modal-title" class="font-semibold"></div>
+                <button onclick="hideFactModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-times text-xl"></i></button>
+            </div>
+            <div class="p-6 text-sm" id="fact-modal-content"></div>
+            <div class="px-6 py-4 bg-slate-50 text-xs text-slate-500 flex items-center gap-2">
+                <i class="fa-solid fa-link"></i>
+                <span id="fact-modal-equation"></span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center text-xs text-slate-400 pb-8">
+        Интерактивный материал для урока по теме 9.2.1.3 • Сделано для учителей химии РК • 
+        <span class="font-mono">dszdkv01 / Grok</span>
+    </footer>
+
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#0ea5e9');
+        }
+        
+        // Tab switching
+        let currentTab = 0;
+        
+        function switchTab(tabIndex) {
+            // Hide all
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Show selected
+            document.getElementById('content-' + tabIndex).classList.remove('hidden');
+            
+            // Update nav
+            document.querySelectorAll('.nav-tab').forEach((el, i) => {
+                if (i === tabIndex) {
+                    el.classList.add('active', 'bg-white', 'shadow-sm');
+                    el.classList.remove('hover:bg-white/70');
+                } else {
+                    el.classList.remove('active', 'bg-white', 'shadow-sm');
+                    el.classList.add('hover:bg-white/70');
+                }
+            });
+            
+            currentTab = tabIndex;
+        }
+        
+        // Property modal data
+        const propertyData = [
+            {
+                title: "Валентные электроны",
+                content: "У металлов I группы на внешнем уровне <strong>1 электрон</strong> (ns¹). Его очень легко отдать.<br><br>У металлов II группы — <strong>2 электрона</strong> (ns²). Отдать два электрона сложнее, поэтому они менее активны."
+            },
+            {
+                title: "Заряд иона",
+                content: "Металлы I группы образуют ионы с зарядом <strong>+1</strong> (Na⁺, K⁺).<br><br>Металлы II группы — ионы с зарядом <strong>+2</strong> (Ca²⁺, Mg²⁺). Это влияет на формулы соединений (NaCl vs CaCl₂)."
+            },
+            {
+                title: "Реактивность",
+                content: "Металлы I группы — одни из самых активных металлов. Реакционная способность <strong>увеличивается</strong> вниз по группе (Li &lt; Na &lt; K &lt; Rb &lt; Cs).<br><br>Металлы II группы тоже активны, но заметно менее, чем соответствующие металлы I группы в том же периоде."
+            },
+            {
+                title: "Реакция с водой",
+                content: "Щелочные металлы (кроме лития) реагируют с водой <strong>очень бурно</strong>, иногда со взрывом. Выделяется водород и образуется щелочь.<br><br>Кальций реагирует спокойно (особенно при нагревании). Магний реагирует очень медленно — обычно требуется нагревание или кислота."
+            },
+            {
+                title: "Гидроксиды",
+                content: "Гидроксиды щелочных металлов (NaOH, KOH) — <strong>сильные основания</strong> (щелочи). Они полностью диссоциируют в воде.<br><br>Гидроксиды щелочноземельных металлов (Ca(OH)₂, Mg(OH)₂) — основания средней силы. Be(OH)₂ — амфотерный."
+            },
+            {
+                title: "Физические свойства",
+                content: "Металлы I группы очень мягкие (можно резать ножом) и имеют низкую плотность. Литий, натрий и калий плавают в воде.<br><br>Металлы II группы твёрже и плотнее. Магний и кальций — типичные металлы с хорошей прочностью."
+            }
+        ];
+        
+        function showPropertyModal(index) {
+            const modal = document.getElementById('property-modal');
+            const titleEl = document.getElementById('modal-property-title');
+            const contentEl = document.getElementById('modal-property-content');
+            
+            titleEl.innerHTML = propertyData[index].title;
+            contentEl.innerHTML = propertyData[index].content;
+            modal.style.display = 'flex';
+        }
+        
+        function hidePropertyModal() {
+            document.getElementById('property-modal').style.display = 'none';
+        }
+        
+        // Fact modal data
+        const factData = [
+            {
+                title: "Поваренная соль (NaCl)",
+                content: "NaCl — самое известное соединение натрия. В Казахстане соль используют не только в пище, но и для борьбы с гололёдом зимой на дорогах Петропавловска и других городов. Также важна в пищевой промышленности для консервации.",
+                equation: "2Na + Cl₂ → 2NaCl"
+            },
+            {
+                title: "Калийные удобрения в Северном Казахстане",
+                content: "KCl и сульфат калия активно применяют в зерновых хозяйствах СКО (пшеница, ячмень). Калий помогает растениям лучше переносить засуху и холод, повышает качество зерна. Казахстан пока импортирует большую часть калийных удобрений.",
+                equation: "Применение: K⁺ регулирует водный баланс растений"
+            },
+            {
+                title: "Известь и цемент (кальций)",
+                content: "В Казахстане много месторождений известняка (CaCO₃). Его обжигают, получая негашёную известь CaO. Её гасят водой → Ca(OH)₂ используют для побелки, штукатурки и в производстве цемента. Это основа строительства в сёлах и городах.",
+                equation: "CaCO₃ → CaO + CO₂   |   CaO + H₂O → Ca(OH)₂"
+            },
+            {
+                title: "Кальций, магний, натрий и калий в организме",
+                content: "Кальций — главный строительный материал костей и зубов. Магний входит в состав хлорофилла (фотосинтез!) и многих ферментов. Натрий и калий поддерживают нервные импульсы и водно-солевой баланс. Связь химии и биологии на уроке!",
+                equation: "Ca²⁺ в костях • Mg в хлорофилле • Na⁺/K⁺ насос"
+            },
+            {
+                title: "Литий в современных гаджетах",
+                content: "Литий-ионные аккумуляторы стоят в каждом смартфоне, ноутбуке и power bank. Литий очень лёгкий и даёт высокую ёмкость. Важно: старые батареи нельзя выбрасывать в обычный мусор — они опасны для окружающей среды.",
+                equation: "Li в Li-ion батареях"
+            }
+        ];
+        
+        function showFactModal(index) {
+            const modal = document.getElementById('fact-modal');
+            document.getElementById('fact-modal-title').innerHTML = factData[index].title;
+            document.getElementById('fact-modal-content').innerHTML = factData[index].content;
+            document.getElementById('fact-modal-equation').innerHTML = factData[index].equation;
+            modal.style.display = 'flex';
+        }
+        
+        function hideFactModal() {
+            document.getElementById('fact-modal').style.display = 'none';
+        }
+        
+        // Metal selection for simulator
+        let selectedMetal = null;
+        
+        function selectMetal(metal) {
+            // Deselect all
+            document.querySelectorAll('.metal-btn').forEach(el => el.classList.remove('active', 'ring-2', 'ring-offset-2'));
+            
+            // Select new
+            const el = document.getElementById('metal-' + metal);
+            el.classList.add('active', 'ring-2', 'ring-offset-2', metal === 'na' || metal === 'k' ? 'ring-amber-400' : 'ring-blue-400');
+            
+            selectedMetal = metal;
+            
+            // Clear previous reaction if any
+            document.getElementById('reaction-result').classList.add('hidden');
+            document.getElementById('reaction-placeholder').classList.remove('hidden');
+        }
+        
+        function runReaction() {
+            if (!selectedMetal) {
+                alert("Сначала выбери металл слева!");
+                return;
+            }
+            
+            const area = document.getElementById('reaction-area');
+            const placeholder = document.getElementById('reaction-placeholder');
+            const result = document.getElementById('reaction-result');
+            
+            placeholder.classList.add('hidden');
+            result.classList.remove('hidden');
+            
+            // Clear old bubbles
+            document.querySelectorAll('.bubble').forEach(b => b.remove());
+            
+            const metalNameEl = document.getElementById('metal-name');
+            const groupBadge = document.getElementById('group-badge');
+            const eqText = document.getElementById('equation-text');
+            const desc = document.getElementById('reaction-desc');
+            const intensityFill = document.getElementById('intensity-fill');
+            const intensityText = document.getElementById('intensity-text');
+            
+            let metalLabel, group, equation, description, intensity, color;
+            
+            if (selectedMetal === 'na') {
+                metalLabel = "Na (натрий)";
+                group = "I группа • Щелочной металл";
+                equation = "2Na + 2H₂O → 2NaOH + H₂↑";
+                description = "Очень бурная реакция! Натрий плавает, шипит, выделяется водород. Раствор становится щелочным (фенолфталеин — малиновый).";
+                intensity = 95;
+                color = "#f59e0b";
+            } else if (selectedMetal === 'k') {
+                metalLabel = "K (калий)";
+                group = "I группа • Щелочной металл";
+                equation = "2K + 2H₂O → 2KOH + H₂↑";
+                description = "Ещё более энергичная реакция, чем у натрия. Калий может загореться. Хранят под керосином!";
+                intensity = 100;
+                color = "#dc2626";
+            } else if (selectedMetal === 'ca') {
+                metalLabel = "Ca (кальций)";
+                group = "II группа • Щелочноземельный";
+                equation = "Ca + 2H₂O → Ca(OH)₂ + H₂↑";
+                description = "Реакция идёт спокойно, особенно при нагревании. Выделяется водород, образуется гидроксид кальция (известковое молоко).";
+                intensity = 55;
+                color = "#3b82f6";
+            } else if (selectedMetal === 'mg') {
+                metalLabel = "Mg (магний)";
+                group = "II группа • Щелочноземельный";
+                equation = "Mg + 2H₂O → Mg(OH)₂ + H₂↑ (при нагревании)";
+                description = "Реакция очень медленная при комнатной температуре. Магний почти не реагирует с холодной водой — нужна горячая вода или пар.";
+                intensity = 20;
+                color = "#64748b";
+            }
+            
+            metalNameEl.innerHTML = metalLabel;
+            groupBadge.innerHTML = group;
+            groupBadge.style.backgroundColor = (selectedMetal === 'na' || selectedMetal === 'k') ? '#fef3c7' : '#dbeafe';
+            groupBadge.style.color = (selectedMetal === 'na' || selectedMetal === 'k') ? '#92400e' : '#1e40af';
+            
+            eqText.innerHTML = equation;
+            desc.innerHTML = description;
+            
+            intensityFill.style.width = intensity + '%';
+            intensityFill.style.backgroundColor = color;
+            intensityText.innerHTML = intensity + '%';
+            intensityText.style.color = color;
+            
+            // Create bubbles animation
+            createBubbles(area, intensity);
+        }
+        
+        function createBubbles(container, intensity) {
+            const count = Math.floor(intensity / 8) + 4;
+            
+            for (let i = 0; i < count; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                
+                const size = Math.random() * 14 + 6;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 85 + 8 + '%';
+                bubble.style.bottom = '15px';
+                bubble.style.animationDuration = (Math.random() * 0.9 + 0.8) + 's';
+                bubble.style.opacity = Math.random() * 0.5 + 0.5;
+                
+                container.appendChild(bubble);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    if (bubble.parentNode) bubble.parentNode.removeChild(bubble);
+                }, 2200);
+            }
+        }
+        
+        // Equation generator
+        function generateEquation() {
+            const metal = document.getElementById('eq-metal').value;
+            const reagent = document.getElementById('eq-reagent').value;
+            
+            const resultBox = document.getElementById('equation-result');
+            resultBox.classList.remove('hidden');
+            
+            let fullEq = '';
+            let type = '';
+            let explain = '';
+            let groupLabel = '';
+            
+            if (metal === 'na' || metal === 'k') {
+                groupLabel = 'I группа (щелочной металл)';
+                
+                if (reagent === 'water') {
+                    fullEq = metal === 'na' ? '2Na + 2H₂O → 2NaOH + H₂↑' : '2K + 2H₂O → 2KOH + H₂↑';
+                    type = 'Замещение';
+                    explain = 'Металл вытесняет водород из воды. Образуется сильная щелочь.';
+                } else if (reagent === 'oxygen') {
+                    fullEq = metal === 'na' ? '4Na + O₂ → 2Na₂O' : '4K + O₂ → 2K₂O';
+                    type = 'Соединение (окисление)';
+                    explain = 'Металлы I группы активно окисляются на воздухе.';
+                } else if (reagent === 'hcl') {
+                    fullEq = metal === 'na' ? '2Na + 2HCl → 2NaCl + H₂↑' : '2K + 2HCl → 2KCl + H₂↑';
+                    type = 'Замещение';
+                    explain = 'Металл вытесняет водород из кислоты (очень бурно!).';
+                } else if (reagent === 'cl2') {
+                    fullEq = metal === 'na' ? '2Na + Cl₂ → 2NaCl' : '2K + Cl₂ → 2KCl';
+                    type = 'Соединение';
+                    explain = 'Прямая реакция металла с неметаллом.';
+                }
+            } else { // Ca or Mg
+                groupLabel = 'II группа (щелочноземельный металл)';
+                
+                if (reagent === 'water') {
+                    if (metal === 'ca') {
+                        fullEq = 'Ca + 2H₂O → Ca(OH)₂ + H₂↑';
+                        explain = 'Реакция идёт при нагревании. Образуется гидроксид кальция.';
+                    } else {
+                        fullEq = 'Mg + 2H₂O → Mg(OH)₂ + H₂↑ (нагрев)';
+                        explain = 'Магний реагирует с водой очень медленно. Обычно используют пар.';
+                    }
+                    type = 'Замещение';
+                } else if (reagent === 'oxygen') {
+                    fullEq = metal === 'ca' ? '2Ca + O₂ → 2CaO' : '2Mg + O₂ → 2MgO';
+                    type = 'Соединение (горение)';
+                    explain = metal === 'mg' ? 'Магний горит ярким белым пламенем — отличный демо-эксперимент!' : 'Кальций активно окисляется.';
+                } else if (reagent === 'hcl') {
+                    fullEq = metal === 'ca' ? 'Ca + 2HCl → CaCl₂ + H₂↑' : 'Mg + 2HCl → MgCl₂ + H₂↑';
+                    type = 'Замещение';
+                    explain = 'Типичная реакция металла с кислотой. Водород выделяется спокойно.';
+                } else if (reagent === 'cl2') {
+                    fullEq = metal === 'ca' ? 'Ca + Cl₂ → CaCl₂' : 'Mg + Cl₂ → MgCl₂';
+                    type = 'Соединение';
+                    explain = 'Прямая реакция с образованием хлорида.';
+                }
+            }
+            
+            document.getElementById('eq-full').innerHTML = fullEq;
+            document.getElementById('eq-type').innerHTML = type;
+            document.getElementById('eq-explain').innerHTML = explain;
+            
+            const groupEl = document.getElementById('eq-group');
+            groupEl.innerHTML = groupLabel;
+            groupEl.style.backgroundColor = (metal === 'na' || metal === 'k') ? '#fef3c7' : '#dbeafe';
+            groupEl.style.color = (metal === 'na' || metal === 'k') ? '#92400e' : '#1e40af';
+        }
+        
+        function resetAll() {
+            // Reset simulator
+            document.querySelectorAll('.metal-btn').forEach(el => el.classList.remove('active', 'ring-2', 'ring-offset-2'));
+            selectedMetal = null;
+            document.getElementById('reaction-result').classList.add('hidden');
+            document.getElementById('reaction-placeholder').classList.remove('hidden');
+            document.querySelectorAll('.bubble').forEach(b => b.remove());
+            
+            // Reset equation tab
+            document.getElementById('equation-result').classList.add('hidden');
+            
+            // Reset to first tab
+            switchTab(0);
+            
+            // Clear any modals
+            document.getElementById('property-modal').style.display = 'none';
+            document.getElementById('fact-modal').style.display = 'none';
+        }
+        
+        // Keyboard support
+        function setupKeyboard() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === '?' && document.getElementById('content-1').classList.contains('hidden') === false) {
+                    e.preventDefault();
+                    if (selectedMetal) runReaction();
+                }
+            });
+            
+            // Easter egg: press "r" to reset
+            document.addEventListener('keypress', function(e) {
+                if (e.key.toLowerCase() === 'r') {
+                    resetAll();
+                }
+            });
+        }
+        
+        // Initialize everything
+        function init() {
+            initializeTailwind();
+            
+            // Start on first tab
+            switchTab(0);
+            
+            // Pre-select sodium for demo feel (optional)
+            // setTimeout(() => { selectMetal('na'); }, 1200);
+            
+            setupKeyboard();
+            
+            // Helpful console message for teacher
+            console.log('%c[9.2.1.3] Интерактивный материал готов. Можно использовать на уроке.', 'color:#64748b');
+        }
+        
+        window.onload = init;
+    </script>
+</body>
+</html>
